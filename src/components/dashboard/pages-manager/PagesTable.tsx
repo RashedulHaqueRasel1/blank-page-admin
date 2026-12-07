@@ -159,7 +159,15 @@ export function PagesTable({ pages }: PagesTableProps) {
               <div className="space-y-3">
                 <h4 className="text-sm font-semibold uppercase tracking-wider text-muted-foreground flex items-center gap-2"><FileText className="w-4 h-4" /> Content Preview</h4>
                 <div className="bg-secondary/20 p-4 rounded-xl border border-border/50 max-h-60 overflow-y-auto prose prose-sm dark:prose-invert">
-                  <div dangerouslySetInnerHTML={{ __html: selectedPage.content || '<span class="text-muted-foreground italic">No content</span>' }} />
+                  <div
+                    dangerouslySetInnerHTML={{
+                      __html: (selectedPage.content || '<span class="text-muted-foreground italic">No content</span>')
+                        .replace(/<(script|iframe|object|embed|style)[^>]*>[\s\S]*?<\/\1>/gi, '')
+                        .replace(/<(script|iframe|object|embed)[^>]*\/?>/gi, '')
+                        .replace(/\son\w+\s*=\s*("[^"]*"|'[^']*'|[^\s>]*)/gi, '')
+                        .replace(/javascript\s*:/gi, ''),
+                    }}
+                  />
                 </div>
               </div>
 
